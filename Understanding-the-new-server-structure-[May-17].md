@@ -28,10 +28,14 @@ This guide will encompass :
 
  For example ....
 * ```users.js``` will represent the user endpoint. 
-* ```server.js``` has ```routes.users = require('./route/users');```. 
+* ```server.js``` has ```routes.users = require('./route/users');```
+ 
    --> This is exposing the actual code that routes to the users endpoint on ```server.js```
 * ```server.js``` has ```app.get('/User/Profile', routes.users.getProfile);```
-   --> When server gets a GET request to /User/Profile, it will call ```routes.users.getProfile()``` which is ```getProfile()``` method in ```route/users.js```. Once again we are routing the the request from server to the endpoint code. This way our ```server.js``` file is sleeker and easier to maintain.
+
+   --> When server gets a GET request to /User/Profile, it will call ```routes.users.getProfile()``` which is ```getProfile()``` method in ```route/users.js```. 
+
+Once again we are routing the the request from server to the endpoint code. This way our ```server.js``` file is sleeker and easier to maintain.
 
 ### How to add new endpoints and methods via express routing?
 * Let's say we want to add a new endpoint for groups of people and we want a method to simply get a group's information
