@@ -62,7 +62,7 @@ Once again we are routing the the request from server to the endpoint code. This
 * There will be some endpoints that are restricted. One must need proper authentication for access. 
 * For example, we will not allow a user to execute ```GET /User/Profile``` unless he is authenticated / logged in.
 * My current way of authentication is with json web tokens. 
-* ```server.js``` restricts it by ```app.use('/User/Profile', expressJwt({secret: secret})); ``` 
+* ```server.js``` restricts it by ```app.get('/User/Profile',expressJwt({secret : secret}), routes.users.getProfile);``` 
 * the actual implementation of a json web token is not important to know as expressJwt abstracts it away for us. Ultimately it will let us know if the user is sending a request with a valid or invalid token. 
 * So something like ```DELETE /Group/Person``` which would delete a person from a group would need to be restricted and we would have to do ```app.delete('/Group/Person', expressJwt({secret : secret}),routes.group.deletePerson);```
 
