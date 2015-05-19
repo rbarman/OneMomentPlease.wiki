@@ -64,5 +64,6 @@ Once again we are routing the the request from server to the endpoint code. This
 * My current way of authentication is with json web tokens. 
 * ```server.js``` restricts it by ```app.use('/User/Profile', expressJwt({secret: secret})); ``` 
 * the actual implementation of a json web token is not important to know as expressJwt abstracts it away for us. Ultimately it will let us know if the user is sending a request with a valid or invalid token. 
-* So something like ```DELETE /Group/Person``` which would delete a person from a group would need to be restricted and we would have to do ```app.use('/Group/Person', expressJwt({secret: secret})); ``` 
+* So something like ```DELETE /Group/Person``` which would delete a person from a group would need to be restricted and we would have to do ```app.delete('/Group/Person', expressJwt({secret : secret}),routes.group.deletePerson);```
+
 
